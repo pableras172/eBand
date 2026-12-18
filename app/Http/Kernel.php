@@ -7,6 +7,7 @@ use App\Http\Middleware\AuthGates;
 use App\Http\Middleware\EncryptCookies;
 use App\Http\Middleware\EnsureReadOnlyDemo;
 use App\Http\Middleware\EstablecerUsuarioActivo;
+use App\Http\Middleware\PreventHtmlCaching;
 use App\Http\Middleware\PreventRequestForgery;
 use App\Http\Middleware\PreventRequestsDuringMaintenance;
 use App\Http\Middleware\RedirectIfAuthenticated;
@@ -66,6 +67,7 @@ class Kernel extends HttpKernel
             AuthGates::class,
             SetLocaleFromCookie::class,
             EstablecerUsuarioActivo::class,
+            PreventHtmlCaching::class,
 
         ],
 

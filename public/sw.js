@@ -1,6 +1,6 @@
 importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js');
 
-const CACHE_NAME = 'eband-shell-v4';
+const CACHE_NAME = 'eband-shell-v5';
 const OFFLINE_URL = '/offline.html';
 
 // Handle messages from clients (required at initial evaluation)
@@ -44,22 +44,8 @@ self.addEventListener('fetch', (event) => {
 
   if (event.request.mode === 'navigate') {
     event.respondWith(
-      fetch(event.request)
-        .then((response) => {
-          const responseClone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseClone);
-          });
-          return response;
-        })
-        .catch(async () => {
-          const cachedPage = await caches.match(event.request);
-          if (cachedPage) {
-            return cachedPage;
-          }
-
-          return caches.match(OFFLINE_URL);
-        })
+      fetch(event.request, { cache: 'no-store' })
+        .catch(() => caches.match(OFFLINE_URL))
     );
 
     return;

@@ -104,6 +104,13 @@ registerServiceWorker();
 // Safari no soporta beforeinstallprompt como Chromium, por eso iniciamos una guia especifica.
 initSafariPwaSupport();
 
+// Evita mostrar vistas dinámicas obsoletas al volver atrás o reanudar desde bfcache (iOS/Android WebView y PWA).
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        window.location.reload();
+    }
+});
+
 // Helper global para Alpine: gestiona tema oscuro y lo persiste en localStorage.
 window.themeSwitcher = function () {
     return {
