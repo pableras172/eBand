@@ -22,7 +22,8 @@ class PDFGenerationTest extends TestCase
 
         $this->assertNotNull($logoDataUri);
         $this->assertStringStartsWith('data:image/png;base64,', $logoDataUri);
-        $this->assertStringStartsWith('data:image/', $carIconDataUri);
+        $this->assertNotNull($carIconDataUri);
+        $this->assertStringStartsWith('data:image/png;base64,', $carIconDataUri);
 
         $actuacion = (object) [
             'descripcion' => 'Concierto de Prueba',

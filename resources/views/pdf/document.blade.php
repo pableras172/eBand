@@ -21,8 +21,10 @@
             font-weight: bold;
         }
         .car-img {
-            width: 20px;
+            width: 18px;
+            height: 18px;
             vertical-align: middle;
+            margin-left: 4px;
         }
         .columna {
             width: 33%;
@@ -87,7 +89,7 @@
             <li class="usuario" @if ($loop->index % 2 != 0) style="background-color:#f0f0f0;padding-top: 5px;padding-bottom: 5px;" @endif>
                 <span class="nombre" >{{ $usuario->name }}</span>
                 @if ($usuario->pivot->coche && ! empty($carIconDataUri))
-                    <img src="{{ $carIconDataUri }}" class="car-img" alt="Coche" />
+                    <img src="{{ $carIconDataUri }}" class="car-img" width="18" height="18" alt="Coche" />
                 @endif
             </li>
         </ul>
