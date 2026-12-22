@@ -37,16 +37,12 @@
 
 <body style="font-family: 'Gill Sans', 'Gill Sans MT', 'Myriad Pro', 'DejaVu Sans Condensed', Helvetica, Arial, sans-serif;">
     <table width="700px" align="center">
-        <?php
-            $path = '../public/imagenes/logo.png';
-            $type = pathinfo($path, PATHINFO_EXTENSION);
-            $data = file_get_contents($path);
-            $base64 = 'data:image/' . $type . ';base64,' . base64_encode($data);
-        ?>
         <tbody>
             <tr>
                 <td width="50%">
-                    <img alt="" src="{{$base64}}" width="125" />
+                    @if (! empty($logoDataUri))
+                        <img alt="" src="{{ $logoDataUri }}" width="125" />
+                    @endif
                 </td>
                 <th width="50%" align="right">
                     <h1>{{__('Pagaments')}}</h1>

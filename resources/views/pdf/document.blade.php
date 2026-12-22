@@ -38,8 +38,9 @@
         <tbody>
             <tr>
                 <td width="50%">
-                    <img alt="" src="https://bacm.eband.app/imagenes/logo.png"
-                        width="125" />
+                    @if (! empty($logoDataUri))
+                        <img alt="" src="{{ $logoDataUri }}" width="125" />
+                    @endif
                 </td>
                 <th width="50%" align="right">
                     <h1>{{__('Llista')}}</h1>
@@ -54,7 +55,7 @@
             </tr>
             <tr>
                 <th width="100px" align="left" valign="middle" class="fondoNegro">{{__('Població')}}</th>
-                <td width="120px" align="center" valign="middle">{{ $actuacion->contrato->poblacion }}</td>
+                <td width="120px" align="center" valign="middle">{{ $actuacion->contrato?->poblacion }}</td>
                 <th width="50px" align="left" valign="middle" class="fondoNegro">{{__('Numero musics')}}</th>
                 <td width="50px" align="center" valign="middle">{{ $actuacion->musicos }}</td>
                 <th width="50px" align="left" valign="middle" class="fondoNegro">{{__('Cantitat de cotxes')}}</th>
@@ -69,7 +70,7 @@
     <hr width="700px">
 
     <?php
-        $usuariosPorColumna = ceil(count($usuarios) / 3); // calcular cuántos usuarios por columna
+        $usuariosPorColumna = (int) max(1, ceil(count($usuarios) / 3)); // calcular cuántos usuarios por columna
         $contadorUsuarios = 0;
         $contadorColumnas = 0;
     ?>
@@ -85,8 +86,8 @@
             @endif
             <li class="usuario" @if ($loop->index % 2 != 0) style="background-color:#f0f0f0;padding-top: 5px;padding-bottom: 5px;" @endif>
                 <span class="nombre" >{{ $usuario->name }}</span>
-                @if ($usuario->pivot->coche)
-                    <img src="https://bacm.eband.app/imagenes/car.png" class="car-img" />
+                @if ($usuario->pivot->coche && ! empty($carIconDataUri))
+                    <img src="{{ $carIconDataUri }}" class="car-img" alt="Coche" />
                 @endif
             </li>
         </ul>
